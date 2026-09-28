@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Heart
 } from 'lucide-react';
-import { Socrates } from './Socrates';
+import { SocratesHead } from './SocratesHead';
 
 export interface TocItem {
   id: string;
@@ -96,16 +96,16 @@ export const LegalPageLayout: React.FC<LegalPageLayoutProps> = ({
           {/* Fila Principal de la Barra de Navegación */}
           <div className="h-18 flex items-center justify-between gap-4 py-2">
             
-            {/* Logo de SokraKids con enlace a la Landing */}
+            {/* Logo de SokraKids con la cabeza de Sócrates */}
             <Link to="/" className="flex items-center gap-3 group shrink-0">
-              <div className="w-11 h-11 flex items-center justify-center bg-white border-2 border-[#2B5B84] rounded-2xl shadow-[0_2px_0_#1E3A56] group-hover:rotate-6 transition-transform overflow-hidden p-0.5">
-                <Socrates size={38} state="idle" showBubble={false} showThought={false} slate="π" />
+              <div className="w-12 h-12 flex items-center justify-center bg-white border-2 border-[#2B5B84] rounded-2xl shadow-[0_3px_0_#1E3A56] group-hover:rotate-6 transition-transform overflow-hidden p-1">
+                <SocratesHead size={38} />
               </div>
               <div className="flex flex-col">
-                <span className="text-xl font-black font-quicksand tracking-tight text-[#2B5B84] leading-none">
+                <span className="text-xl sm:text-2xl font-black font-quicksand tracking-tight text-[#2B5B84] leading-none">
                   Sokra<span className="text-[#FF8C42]">Kids</span>
                 </span>
-                <span className="text-[10px] font-bold tracking-wider uppercase text-[#64748B]">
+                <span className="text-[10px] sm:text-[11px] font-bold tracking-wide uppercase text-[#64748B]">
                   Marco Legal & Familias
                 </span>
               </div>
