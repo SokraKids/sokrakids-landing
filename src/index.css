@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F8F9FA;
+    background-image: 
+      radial-gradient(#CBD8E3 1.5px, transparent 1.5px),
+      radial-gradient(#CBD8E3 1.5px, #F8F9FA 1.5px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1E293B;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+}
+
+/* ================= ESTILOS CRAYON / CUADERNO ESCOLAR 3D ================= */
+
+/* Tarjetas y módulos estilo cuaderno ilustrado */
+.crayon-card {
+  background-color: #FFFFFF;
+  border: 3px solid #2B5B84;
+  border-radius: 28px;
+  box-shadow: 0 5px 0 #1E3A56;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.crayon-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #1E3A56;
+}
+
+.crayon-card-orange {
+  background-color: #FFF3EB;
+  border: 3px solid #FF8C42;
+  border-radius: 24px;
+  box-shadow: 0 4px 0 #E06F26;
+  transition: all 0.2s ease-in-out;
+}
+
+.crayon-card-green {
+  background-color: #EBF8E6;
+  border: 3px solid #38B000;
+  border-radius: 24px;
+  box-shadow: 0 4px 0 #2D8C00;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Botones con relieve táctil 3D (juguete físico) */
+.crayon-btn-3d {
+  background-color: #FFFFFF;
+  color: #2B5B84;
+  border: 3px solid #2B5B84;
+  border-radius: 22px;
+  box-shadow: 0 4px 0 #1E3A56;
+  font-weight: 700;
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.crayon-btn-3d:hover {
+  background-color: #F0F6FA;
+}
+
+.crayon-btn-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1E3A56;
+}
+
+/* Botón 3D Primario Azul */
+.crayon-btn-primary {
+  background-color: #2B5B84;
+  color: #FFFFFF;
+  border: 3px solid #1E3A56;
+  border-radius: 22px;
+  box-shadow: 0 4px 0 #14283C;
+  font-weight: 700;
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.crayon-btn-primary:hover {
+  background-color: #356E9E;
+}
+
+.crayon-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #14283C;
+}
+
+/* Gran Botón Push-to-Talk Crayon Toy */
+.crayon-mic-btn {
+  background-color: #FF8C42;
+  color: #FFFFFF;
+  border: 3.5px solid #2B5B84;
+  border-radius: 28px;
+  box-shadow: 0 6px 0 #D96016;
+  font-weight: 800;
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  cursor: pointer;
+}
+
+.crayon-mic-btn:hover {
+  background-color: #FFA05E;
+}
+
+.crayon-mic-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #D96016;
+}
+
+/* Cinta adhesiva washi-tape decorativa */
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #FF8C42;
+  color: white;
+  border: 2px solid #2B5B84;
+  padding: 3px 14px;
+  border-radius: 12px;
+  box-shadow: 0 2px 0 #1E3A56;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  z-index: 20;
+}
+
+.washi-tape-green {
+  background-color: #38B000;
+  box-shadow: 0 2px 0 #2D8C00;
+}
+
+/* Resaltado de términos matemáticos rotulador fluorescente */
+.math-term-highlight {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: #FFF3EB;
+  border: 2px dashed #FF8C42;
+  color: #E06F26;
+  box-shadow: 0 2px 0 rgba(255, 140, 66, 0.4);
+}
+
+/* Animaciones GPU de flotación de símbolos matemáticos */
+@keyframes floatSlow1 {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(6px, -20px, 0) rotate(8deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes floatSlow2 {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-8px, -26px, 0) rotate(-10deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes floatSlow3 {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(8px, -18px, 0) rotate(12deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+.math-symbol-floating {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 800;
+  will-change: transform;
+}
