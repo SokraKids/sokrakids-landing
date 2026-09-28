@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "generate:pdf": "node scripts/generate-parent-guide-pdf.js",
     "build": "tsc && vite build",
     "preview": "vite preview"
   },
@@ -16,6 +17,7 @@
     "lucide-react": "^0.354.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-router-dom": "^7.18.4",
     "tailwind-merge": "^2.2.1"
   },
   "devDependencies": {

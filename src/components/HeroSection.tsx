@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mic, ArrowRight, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
-import { SokraMascot } from './SokraMascot';
+import { Socrates } from './Socrates';
 
 export const HeroSection: React.FC = () => {
   const [mascotMood, setMascotMood] = useState<'idle' | 'speaking' | 'celebrating'>('speaking');
@@ -83,10 +84,14 @@ export const HeroSection: React.FC = () => {
                 <CheckCircle2 className="w-4 h-4 text-[#38B000]" />
                 <span>Sin teclado: 100% natural por voz</span>
               </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#2B5B84]" />
-                <span>Privacidad infantil estricta (COPPA)</span>
-              </div>
+              <Link
+                to="/seguridad-coppa"
+                className="flex items-center gap-2 hover:text-[#2B5B84] transition-colors cursor-pointer text-left group"
+                title="Ver protocolos de seguridad y privacidad infantil COPPA"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#2B5B84] group-hover:scale-110 transition-transform" />
+                <span className="underline decoration-dotted decoration-[#2B5B84]/40 underline-offset-4">Privacidad infantil estricta (COPPA)</span>
+              </Link>
               <div className="flex items-center gap-2">
                 <span className="text-[#FF8C42] font-black text-base">★ 4.9/5</span>
                 <span>Avalado por docentes</span>
@@ -95,7 +100,7 @@ export const HeroSection: React.FC = () => {
 
           </div>
 
-          {/* Columna Derecha: Pizarra Interactiva con Sokra el Búho */}
+          {/* Columna Derecha: Pizarra Interactiva con Sócrates */}
           <div className="lg:col-span-5 flex justify-center relative">
             
             {/* Cinta Washi-Tape decorativa sobre la pizarra */}
@@ -108,31 +113,34 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="crayon-card w-full max-w-md p-6 sm:p-7 relative bg-white"
+              className="crayon-card w-full max-w-lg pt-9 sm:pt-11 px-6 sm:px-8 pb-6 sm:pb-8 relative bg-white"
             >
               {/* Header de la Pizarra con sesión activa */}
-              <div className="flex items-center justify-between pb-4 mb-4 border-b-2 border-[#D0DBE5]">
+              <div className="flex items-center justify-between pb-3 mb-1 border-b-2 border-[#D0DBE5]">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-[#38B000] animate-ping" />
-                  <span className="text-xs font-black uppercase tracking-wider text-[#2B5B84]">
-                    Sesión Activa con Sokra
+                  <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#2B5B84]">
+                    Sesión Activa con Sócrates
                   </span>
                 </div>
-                <span className="text-xs font-extrabold text-[#FF8C42] bg-[#FFF3EB] px-2.5 py-1 rounded-lg border border-[#FF8C42]">
+                <span className="text-xs sm:text-sm font-extrabold text-[#FF8C42] bg-[#FFF3EB] px-3 py-1 rounded-xl border border-[#FF8C42]">
                   Nivel 2 · Álgebra
                 </span>
               </div>
 
-              {/* Mascota Sokra con diálogo emergente */}
-              <div className="flex flex-col items-center mb-5">
-                <SokraMascot 
-                  size={140} 
-                  mood={mascotMood} 
+              {/* Mascota Sócrates con diálogo emergente */}
+              <div className="flex flex-col items-center mb-5 -mt-3 sm:-mt-5">
+                <Socrates 
+                  size={240} 
+                  state={mascotMood === 'celebrating' ? 'happy' : mascotMood === 'speaking' ? 'talk' : 'idle'}
+                  showBubble={false}
+                  showThought={false}
+                  slate="2x+4"
                   onTap={() => setMascotMood(mascotMood === 'celebrating' ? 'speaking' : 'celebrating')}
                 />
                 
-                {/* Bocadillo Socrático de Sokra */}
-                <div className="relative mt-2 p-3.5 bg-[#EAF0F6] border-2 border-[#2B5B84] rounded-2xl shadow-[0_3px_0_#1E3A56] text-center max-w-xs">
+                {/* Bocadillo Socrático de Sócrates */}
+                <div className="relative mt-3 p-4 bg-[#EAF0F6] border-2 border-[#2B5B84] rounded-2xl shadow-[0_3px_0_#1E3A56] text-center max-w-sm">
                   <p className="text-xs sm:text-sm font-extrabold font-quicksand text-[#1E3A56] leading-snug">
                     "¡Muy bien! Tenemos <span className="math-term-highlight">2x + 4 = 12</span>. ¿Qué término debemos quitar primero para dejar sola a la incógnita?"
                   </p>

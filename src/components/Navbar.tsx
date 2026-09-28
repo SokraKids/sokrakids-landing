@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, Sparkles, ExternalLink } from 'lucide-react';
-import { SokraMascot } from './SokraMascot';
+import { SocratesHead } from './SocratesHead';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -9,10 +9,10 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-50 w-full backdrop-blur-md bg-[#F8F9FA]/90 border-b-2 border-[#D0DBE5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
-        {/* Brand Logo con Sokra el Búho */}
+        {/* Brand Logo con la cabeza de Sócrates */}
         <a href="#" className="flex items-center gap-3 group">
-          <div className="w-12 h-12 flex items-center justify-center bg-white border-2 border-[#2B5B84] rounded-2xl shadow-[0_3px_0_#1E3A56] group-hover:rotate-6 transition-transform">
-            <SokraMascot size={40} mood="idle" />
+          <div className="w-12 h-12 flex items-center justify-center bg-white border-2 border-[#2B5B84] rounded-2xl shadow-[0_3px_0_#1E3A56] group-hover:rotate-6 transition-transform overflow-hidden p-1">
+            <SocratesHead size={38} />
           </div>
           <div className="flex flex-col">
             <span className="text-2xl font-black font-quicksand tracking-tight text-[#2B5B84] leading-none">

@@ -35,15 +35,15 @@ export const DiagonalMarqueeSection: React.FC = () => {
   const duplicatedBottom = [...ROW_BOTTOM, ...ROW_BOTTOM, ...ROW_BOTTOM];
 
   return (
-    <div className="relative py-16 overflow-hidden select-none my-8">
+    <div className="relative py-10 overflow-hidden select-none my-6">
       
-      {/* Fondo y contenedor inclinado diagonalmente (Inspiración Wispr Flow) */}
-      <div className="relative -rotate-2 scale-105 sm:scale-100 py-6">
+      {/* Contenedor recto horizontal */}
+      <div className="relative w-full py-2">
         
-        {/* Fila 1: Se desplaza hacia la izquierda en diagonal */}
-        <div className="flex overflow-hidden mb-4">
+        {/* Fila 1: Se desplaza hacia la izquierda */}
+        <div className="flex overflow-hidden py-3 mb-2">
           <motion.div
-            className="flex gap-4 shrink-0"
+            className="flex gap-4 shrink-0 py-1"
             animate={{ x: ['0%', '-50%'] }}
             transition={{
               repeat: Infinity,
@@ -78,9 +78,9 @@ export const DiagonalMarqueeSection: React.FC = () => {
         </div>
 
         {/* Fila 2: Se desplaza en sentido inverso (hacia la derecha) */}
-        <div className="flex overflow-hidden">
+        <div className="flex overflow-hidden py-3">
           <motion.div
-            className="flex gap-4 shrink-0"
+            className="flex gap-4 shrink-0 py-1"
             animate={{ x: ['-50%', '0%'] }}
             transition={{
               repeat: Infinity,

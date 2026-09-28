@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2, Mic, Play, RefreshCw, Check, HelpCircle } from 'lucide-react';
-import { SokraMascot } from './SokraMascot';
+import { Socrates } from './Socrates';
 
 interface DialogueStep {
   speaker: 'sokra' | 'student';
@@ -205,16 +205,27 @@ export const InteractiveVoiceSimulator: React.FC = () => {
             
             {/* Columna Izquierda: Mascota y Estado de Voz */}
             <div className="md:col-span-4 flex flex-col items-center justify-center p-4 bg-[#F8F9FA] border-2 border-[#D0DBE5] rounded-2xl">
-              <SokraMascot 
-                size={150} 
-                mood={isSpeakingVoice ? 'speaking' : currentStep.speaker === 'sokra' ? 'speaking' : 'listening'}
+              <Socrates 
+                size={180} 
+                state={
+                  currentStepIndex === scenario.steps.length - 1
+                    ? 'happy'
+                    : isSpeakingVoice
+                    ? 'talk'
+                    : currentStep.speaker === 'sokra'
+                    ? 'talk'
+                    : 'think'
+                }
+                showBubble={false}
+                showThought={currentStep.speaker === 'student'}
+                slate={scenario.equationDisplay}
                 onTap={() => speakText(currentStep.audioSpeech)}
               />
               
               <div className="mt-3 flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full ${isSpeakingVoice ? 'bg-[#38B000] animate-ping' : 'bg-[#FF8C42]'}`} />
                 <span className="text-xs font-bold text-[#1E3A56]">
-                  {isSpeakingVoice ? 'Sokra está hablando...' : 'Turno de diálogo'}
+                  {isSpeakingVoice ? 'Sócrates está hablando...' : currentStep.speaker === 'sokra' ? 'Sócrates explica' : 'Sócrates te escucha'}
                 </span>
               </div>
 
@@ -250,7 +261,7 @@ export const InteractiveVoiceSimulator: React.FC = () => {
                         <span className={`text-xs font-black uppercase tracking-wider ${
                           step.speaker === 'sokra' ? 'text-[#2B5B84]' : 'text-[#E06F26]'
                         }`}>
-                          {step.speaker === 'sokra' ? '🦉 Sokra (Tutor Socrático)' : '👦 Estudiante (Por Voz)'}
+                          {step.speaker === 'sokra' ? '🏛️ Sócrates (Tutor Socrático)' : '👦 Estudiante (Por Voz)'}
                         </span>
                         {step.mathFormula && (
                           <span className="text-xs font-mono font-bold bg-white text-[#2B5B84] px-2 py-0.5 rounded border border-[#2B5B84]/40">

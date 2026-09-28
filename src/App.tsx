@@ -51,7 +51,7 @@ export const App: React.FC = () => {
         <PricingAndWaitlist />
       </main>
 
-      {/* Pie de Página */}
+      {/* Pie de Página con Enlaces de Privacidad y Seguridad hacia Páginas Independientes */}
       <Footer />
     </div>
   );
