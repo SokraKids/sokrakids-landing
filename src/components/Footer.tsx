@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShieldCheck, FileDown, ArrowUpRight } from 'lucide-react';
-import { SokraMascot } from './SokraMascot';
+import { SocratesHead } from './SocratesHead';
 
 export const Footer: React.FC = () => {
   return (
@@ -13,8 +13,8 @@ export const Footer: React.FC = () => {
           {/* Columna Marca */}
           <div className="lg:col-span-2 flex flex-col items-start">
             <Link to="/" className="flex items-center gap-3 mb-4 group">
-              <div className="w-12 h-12 flex items-center justify-center bg-white border-2 border-[#2B5B84] rounded-2xl shadow-[0_3px_0_#1E3A56] group-hover:rotate-6 transition-transform">
-                <SokraMascot size={38} mood="idle" />
+              <div className="w-12 h-12 flex items-center justify-center bg-white border-2 border-[#2B5B84] rounded-2xl shadow-[0_3px_0_#1E3A56] group-hover:rotate-6 transition-transform overflow-hidden p-1">
+                <SocratesHead size={38} />
               </div>
               <span className="text-3xl font-black font-quicksand tracking-tight text-white">
                 Sokra<span className="text-[#FF8C42]">Kids</span>
@@ -38,15 +38,17 @@ export const Footer: React.FC = () => {
 
           {/* Columna Método */}
           <div>
-            <h4 className="text-xs font-black font-quicksand uppercase tracking-wider text-[#FF8C42] mb-4">
-              Metodología
-            </h4>
+            <Link to="/metodologia" className="group block mb-4">
+              <h4 className="text-xs font-black font-quicksand uppercase tracking-wider text-[#FF8C42] group-hover:text-white transition-colors">
+                Metodología
+              </h4>
+            </Link>
             <ul className="space-y-2.5 text-sm font-semibold text-[#94A3B8]">
-              <li><a href="/#metodo" className="hover:text-white transition-colors">Método Socrático</a></li>
-              <li><a href="/#metodo" className="hover:text-white transition-colors">Andamiaje Cognitivo</a></li>
-              <li><a href="/#demo" className="hover:text-white transition-colors">Simulador de Voz</a></li>
-              <li><a href="/#curriculum" className="hover:text-white transition-colors">Currículum por Edades</a></li>
-              <li><a href="/#pilares" className="hover:text-white transition-colors">Pizarra Reactiva</a></li>
+              <li><Link to="/metodo-socratico" className="hover:text-white transition-colors">Método Socrático</Link></li>
+              <li><Link to="/andamiaje-cognitivo" className="hover:text-white transition-colors">Andamiaje Cognitivo</Link></li>
+              <li><Link to="/simulador-voz" className="hover:text-white transition-colors">Simulador de Voz</Link></li>
+              <li><Link to="/curriculum-edades" className="hover:text-white transition-colors">Currículum por Edades</Link></li>
+              <li><Link to="/pizarra-reactiva" className="hover:text-white transition-colors">Pizarra Reactiva</Link></li>
             </ul>
           </div>
 

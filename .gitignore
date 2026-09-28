@@ -22,3 +22,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+public/docs/prints/
+scripts/verify-all-prints.sh
