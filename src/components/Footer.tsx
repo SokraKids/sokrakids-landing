@@ -54,15 +54,17 @@ export const Footer: React.FC = () => {
 
           {/* Columna Para Familias y Colegios */}
           <div>
-            <h4 className="text-xs font-black font-quicksand uppercase tracking-wider text-[#38B000] mb-4">
-              Educadores & Hogar
-            </h4>
+            <Link to="/educadores-hogar" className="group block mb-4">
+              <h4 className="text-xs font-black font-quicksand uppercase tracking-wider text-[#38B000] group-hover:text-white transition-colors">
+                Educadores & Hogar
+              </h4>
+            </Link>
             <ul className="space-y-2.5 text-sm font-semibold text-[#94A3B8]">
-              <li><a href="/#precios" className="hover:text-white transition-colors">Planes para Familias</a></li>
-              <li><a href="/#precios" className="hover:text-white transition-colors">SokraKids en el Aula</a></li>
-              <li><a href="/#pilares" className="hover:text-white transition-colors">Radar de Lagunas Conceptuales</a></li>
-              <li><a href="/#waitlist" className="hover:text-white transition-colors">Acceso Prioritario</a></li>
-              <li><a href="mailto:hola@sokrakids.com" className="hover:text-white transition-colors">Contacto para Colegios</a></li>
+              <li><Link to="/planes-familias" className="hover:text-white transition-colors">Planes para Familias</Link></li>
+              <li><Link to="/sokrakids-aula" className="hover:text-white transition-colors">SokraKids en el Aula</Link></li>
+              <li><Link to="/radar-lagunas" className="hover:text-white transition-colors">Radar de Lagunas Conceptuales</Link></li>
+              <li><Link to="/acceso-prioritario" className="hover:text-white transition-colors">Acceso Prioritario</Link></li>
+              <li><Link to="/contacto-colegios" className="hover:text-white transition-colors">Contacto para Colegios</Link></li>
             </ul>
           </div>
 
