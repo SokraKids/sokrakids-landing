@@ -330,26 +330,40 @@ export const EducatorsPageLayout: React.FC<EducatorsPageLayoutProps> = ({
             </div>
 
             {/* Banner Call to Action para Colegios y Familias */}
-            <div className="crayon-card p-6 sm:p-8 bg-[#2B5B84] text-white border-3 border-[#1E3A56] shadow-[0_5px_0_#14283C] text-center print:hidden">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/10 text-[#FF8C42] border-2 border-white/20 mb-3">
+            <div className="crayon-card p-6 sm:p-8 !bg-[#2B5B84] text-white border-3 border-[#1E3A56] shadow-[0_5px_0_#14283C] text-center print:hidden relative">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/15 text-[#FF8C42] border-2 border-white/20 mb-3 shadow-xs">
                 <Heart className="w-6 h-6 fill-[#FF8C42]" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-black font-quicksand mb-2">
+              <h3 className="text-xl sm:text-2xl font-black font-quicksand text-white mb-2">
                 ¿Lideras un centro educativo o educas en casa?
               </h3>
-              <p className="text-sm font-semibold text-white/85 max-w-xl mx-auto mb-5 leading-relaxed">
+              <p className="text-sm font-semibold text-white/90 max-w-xl mx-auto mb-5 leading-relaxed">
                 Descubre cómo SokraKids transforma el bloqueo matemático en confianza intelectual. Solicita una demostración guiada o prueba gratis en tu dispositivo.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  to="/contacto-colegios"
-                  className="crayon-btn-primary px-5 py-2.5 text-sm"
-                >
-                  Hablar con el Equipo Pedagógico
-                </Link>
+                {location.pathname !== '/contacto-colegios' ? (
+                  <Link
+                    to="/contacto-colegios"
+                    className="crayon-btn-3d px-5 py-2.5 text-sm !bg-white !text-[#2B5B84] hover:!bg-[#F0F6FA] !border-white shadow-[0_4px_0_rgba(0,0,0,0.2)] font-black"
+                  >
+                    Hablar con el Equipo Pedagógico
+                  </Link>
+                ) : (
+                  <a
+                    href="#formulario-colegios"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const el = document.getElementById('formulario-colegios');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="crayon-btn-3d px-5 py-2.5 text-sm !bg-white !text-[#2B5B84] hover:!bg-[#F0F6FA] !border-white shadow-[0_4px_0_rgba(0,0,0,0.2)] font-black"
+                  >
+                    Ir al Formulario de Solicitud
+                  </a>
+                )}
                 <Link
                   to="/simulador-voz"
-                  className="px-5 py-2.5 text-sm font-black font-quicksand rounded-2xl bg-white/15 text-white hover:bg-white/25 border-2 border-white/30 transition-all"
+                  className="px-5 py-2.5 text-sm font-black font-quicksand rounded-2xl bg-white/15 hover:bg-white/25 text-white border-2 border-white/30 transition-all shadow-xs"
                 >
                   Probar el Simulador de Voz
                 </Link>

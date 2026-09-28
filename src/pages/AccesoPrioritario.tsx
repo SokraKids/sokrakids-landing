@@ -118,7 +118,7 @@ export const AccesoPrioritario: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ej. Laura Morales"
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] placeholder-[#94A3B8] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all"
                 />
               </div>
 
@@ -132,7 +132,7 @@ export const AccesoPrioritario: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="laura@ejemplo.com"
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] placeholder-[#94A3B8] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all"
                 />
               </div>
             </div>
@@ -145,7 +145,7 @@ export const AccesoPrioritario: React.FC = () => {
               <select
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all cursor-pointer"
               >
                 <option value="1-primaria">1º de Primaria (6-7 años)</option>
                 <option value="2-primaria">2º de Primaria (7-8 años)</option>

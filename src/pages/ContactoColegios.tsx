@@ -52,7 +52,7 @@ export const ContactoColegios: React.FC = () => {
     >
       
       {/* 1. Formulario Institucional */}
-      <section id="formulario-colegios" className="crayon-card p-6 sm:p-8 bg-white border-2 border-[#D0DBE5]">
+      <section id="formulario-colegios" className="crayon-card p-6 sm:p-8 bg-white border-2 border-[#D0DBE5] relative">
         <div className="washi-tape">Formulario Oficial</div>
         <h2 className="text-2xl sm:text-3xl font-black font-quicksand text-[#1E293B] mb-2">
           Solicitud de Demostración y Piloto Escolar
@@ -91,7 +91,7 @@ export const ContactoColegios: React.FC = () => {
                   value={centerName}
                   onChange={(e) => setCenterName(e.target.value)}
                   placeholder="Ej. CEIP San Jerónimo / IES Ramón y Cajal"
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] placeholder-[#94A3B8] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all"
                 />
               </div>
 
@@ -105,7 +105,7 @@ export const ContactoColegios: React.FC = () => {
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder="Ej. Prof. Carlos Méndez"
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] placeholder-[#94A3B8] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all"
                 />
               </div>
             </div>
@@ -118,7 +118,7 @@ export const ContactoColegios: React.FC = () => {
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all cursor-pointer"
                 >
                   <option value="profesor">Profesor/a de Matemáticas</option>
                   <option value="jefe-departamento">Jefe/a de Departamento</option>
@@ -139,7 +139,7 @@ export const ContactoColegios: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="carlos@colegio.es"
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] placeholder-[#94A3B8] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all"
                 />
               </div>
 
@@ -152,7 +152,7 @@ export const ContactoColegios: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+34 600 000 000"
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] placeholder-[#94A3B8] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all"
                 />
               </div>
             </div>
@@ -165,7 +165,7 @@ export const ContactoColegios: React.FC = () => {
                 <select
                   value={studentsRange}
                   onChange={(e) => setStudentsRange(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all cursor-pointer"
                 >
                   <option value="25-50">1 o 2 grupos (25 - 50 alumnos)</option>
                   <option value="50-100">Etapa parcial (50 - 100 alumnos)</option>
@@ -181,7 +181,7 @@ export const ContactoColegios: React.FC = () => {
                 <select
                   value={interestType}
                   onChange={(e) => setInterestType(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                  className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all cursor-pointer"
                 >
                   <option value="piloto-30-dias">Piloto Gratuito de 30 Días en el Aula</option>
                   <option value="demo-telemática">Demostración Telemática por Videollamada (25 min)</option>
@@ -199,7 +199,7 @@ export const ContactoColegios: React.FC = () => {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Indícanos si utilizáis Google Classroom, iPads, ordenadores Chromebook, pizarras SMART o si tenéis algún objetivo didáctico concreto..."
-                className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] focus:border-[#2B5B84] focus:outline-hidden bg-[#F8FAFC]"
+                className="w-full px-4 py-2.5 rounded-2xl border-2 border-[#CBD5E1] text-xs font-semibold text-[#1E293B] placeholder-[#94A3B8] focus:border-[#2B5B84] focus:outline-none focus:ring-2 focus:ring-[#2B5B84]/20 bg-[#F8FAFC] transition-all"
               />
             </div>
 
@@ -353,42 +353,49 @@ export const ContactoColegios: React.FC = () => {
       </section>
 
       {/* 5. Canales Directos */}
-      <section id="canales-directos" className="crayon-card p-6 sm:p-8 bg-[#2B5B84] text-white border-2 border-[#1E3A56] shadow-[0_4px_0_#14283C]">
+      <section id="canales-directos" className="crayon-card p-6 sm:p-8 !bg-[#2B5B84] text-white border-2 border-[#1E3A56] shadow-[0_4px_0_#14283C] relative">
         <div className="washi-tape">Atención Rápida</div>
-        <h2 className="text-2xl sm:text-3xl font-black font-quicksand mb-4">
+        <h2 className="text-2xl sm:text-3xl font-black font-quicksand text-white mb-4">
           Canales de Contacto Directo
         </h2>
-        <p className="text-xs sm:text-sm text-white/85 font-medium leading-relaxed mb-6">
+        <p className="text-xs sm:text-sm text-white/90 font-medium leading-relaxed mb-6">
           Si prefieres contactar directamente por correo electrónico o hablar por teléfono con un asesor educativo:
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-bold font-quicksand">
           <a
             href="mailto:colegios@sokrakids.com"
-            className="flex items-center gap-3 p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 transition-all text-white"
+            className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 transition-all text-white shadow-xs group"
           >
-            <Mail className="w-5 h-5 text-[#FF8C42]" />
+            <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0 border border-white/20 group-hover:scale-105 transition-transform">
+              <Mail className="w-5 h-5 text-[#FF8C42]" />
+            </div>
             <div>
-              <span className="block opacity-75 text-[10px] uppercase">Correo Institucional</span>
-              <span className="text-sm font-black">colegios@sokrakids.com</span>
+              <span className="block text-white/75 text-[10px] uppercase font-bold tracking-wider">Correo Institucional</span>
+              <span className="text-sm font-black text-white group-hover:underline">colegios@sokrakids.com</span>
             </div>
           </a>
 
           <a
             href="tel:+34910000000"
-            className="flex items-center gap-3 p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 transition-all text-white"
+            className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 transition-all text-white shadow-xs group"
           >
-            <Phone className="w-5 h-5 text-[#38B000]" />
+            <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0 border border-white/20 group-hover:scale-105 transition-transform">
+              <Phone className="w-5 h-5 text-[#38B000]" />
+            </div>
             <div>
-              <span className="block opacity-75 text-[10px] uppercase">Línea de Centros Escolares</span>
-              <span className="text-sm font-black">+34 910 000 000</span>
+              <span className="block text-white/75 text-[10px] uppercase font-bold tracking-wider">Línea de Centros Escolares</span>
+              <span className="text-sm font-black text-white group-hover:underline">+34 910 000 000</span>
             </div>
           </a>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-white/70">
+        <div className="mt-6 pt-4 border-t border-white/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-white/80">
           <span>Horario de atención a colegios: Lunes a Viernes de 8:30 a 18:00 (CET)</span>
-          <ShieldCheck className="w-4 h-4 text-[#38B000]" />
+          <div className="flex items-center gap-1.5 font-bold text-white">
+            <ShieldCheck className="w-4 h-4 text-[#38B000]" />
+            <span>Atención Prioritaria a Centros</span>
+          </div>
         </div>
       </section>
 
