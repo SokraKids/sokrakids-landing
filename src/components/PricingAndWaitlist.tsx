@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import confetti from 'canvas-confetti';
-import { Check, Sparkles, Send, Gift } from 'lucide-react';
+import { Check, Sparkles, Send, Gift, School, ArrowRight } from 'lucide-react';
 
 export const PricingAndWaitlist: React.FC = () => {
   const [isAnnual, setIsAnnual] = useState(true);
@@ -30,14 +31,14 @@ export const PricingAndWaitlist: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FFF3EB] border-2 border-[#FF8C42] rounded-full shadow-[0_2px_0_#E06F26] mb-4">
             <Gift className="w-4 h-4 text-[#FF8C42]" />
             <span className="text-xs font-black uppercase tracking-wider text-[#E06F26]">
-              Planes Transparentes para Familias y Colegios
+              Planes Transparentes para Familias
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-quicksand text-[#1E293B] mb-4">
             Inversión en el pensamiento de tus hijos
           </h2>
           <p className="text-base sm:text-lg font-medium text-[#64748B] mb-8">
-            Menos de lo que cuesta una sola hora de academia presencial al mes, con tutoría socrática diaria e ilimitada.
+            Sin permanencias, sin publicidad y con 14 días de prueba garantizada sin ningún riesgo.
           </p>
 
           {/* Toggle Mensual / Anual */}
@@ -53,168 +54,222 @@ export const PricingAndWaitlist: React.FC = () => {
             <button
               onClick={() => setIsAnnual(true)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 ${
-                isAnnual ? 'bg-[#FF8C42] text-white shadow-[0_2px_0_#D96016]' : 'text-[#64748B]'
+                isAnnual ? 'bg-[#38B000] text-white shadow-[0_2px_0_#2B8000]' : 'text-[#64748B]'
               }`}
             >
               <span>Facturación Anual</span>
-              <span className="bg-white text-[#D96016] text-[10px] font-black px-1.5 py-0.5 rounded-md">
-                2 MESES GRATIS
+              <span className="bg-[#FF8C42] text-white text-[10px] font-black px-1.5 py-0.5 rounded-md uppercase">
+                Ahorra 30%
               </span>
             </button>
           </div>
         </div>
 
-        {/* Tarjetas de Precios */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+        {/* Tarjetas de Precios alineadas con PlanesFamilias */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12">
           
-          {/* Plan 1: Gratuito */}
-          <div className="crayon-card p-6 sm:p-8 flex flex-col justify-between bg-white">
+          {/* Plan 1: Explorador */}
+          <div className="crayon-card p-6 sm:p-8 flex flex-col justify-between bg-white border-2 border-[#CBD5E1] shadow-[0_4px_0_#94A3B8]">
             <div>
-              <div className="text-xs font-black uppercase tracking-wider text-[#64748B] mb-2">
-                Plan Inicial
+              <div className="text-xs font-black uppercase tracking-wider text-[#64748B] mb-2 font-quicksand">
+                Básico
               </div>
               <h3 className="text-2xl font-black font-quicksand text-[#1E293B] mb-1">
                 Explorador
               </h3>
-              <p className="text-xs text-[#64748B] mb-6">
-                Para probar el método y descubrir la magia socrática.
+              <p className="text-xs text-[#64748B] mb-6 font-semibold">
+                Para familiarizarse con el método socrático y resolver dudas puntuales.
               </p>
 
-              <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-4xl font-black font-quicksand text-[#1E293B]">0€</span>
-                <span className="text-xs font-bold text-[#64748B]">/ siempre gratis</span>
+              <div className="mb-6">
+                <span className="text-4xl font-black font-quicksand text-[#1E293B]">
+                  {isAnnual ? '6,99€' : '9,99€'}
+                </span>
+                <span className="text-xs font-bold text-[#64748B]"> / mes</span>
+                {isAnnual && (
+                  <p className="text-[11px] text-[#38B000] font-bold mt-1">Facturado anualmente (83,88€/año)</p>
+                )}
               </div>
 
               <ul className="space-y-3 text-xs sm:text-sm font-bold text-[#475569] mb-8">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#38B000]" />
-                  <span>3 sesiones socráticas guiadas a la semana</span>
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span>1 Perfil de Estudiante</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#38B000]" />
-                  <span>1 perfil de estudiante</span>
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span>Hasta 30 minutos de voz/día</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#38B000]" />
-                  <span>Pizarra reactiva básica</span>
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span>Pizarra Reactiva Básica</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#38B000]" />
-                  <span>Diagnóstico general de errores</span>
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span>Informe Semanal por Email</span>
                 </li>
               </ul>
             </div>
 
-            <a
-              href="#waitlist"
+            <Link
+              to="/acceso-prioritario"
               className="crayon-btn-3d w-full py-3 text-xs font-black text-center"
             >
-              Comenzar Gratis
-            </a>
+              Comenzar con Explorador
+            </Link>
           </div>
 
-          {/* Plan 2: Familiar (Destacado) */}
-          <div className="crayon-card p-6 sm:p-8 flex flex-col justify-between bg-[#FFF3EB] border-[#FF8C42] shadow-[0_6px_0_#D96016] relative -translate-y-2">
-            <div className="washi-tape">
-              MÁS ELEGIDO POR PADRES
+          {/* Plan 2: Filósofo Sabio (Destacado) */}
+          <div className="crayon-card p-6 sm:p-8 pt-8 sm:pt-10 flex flex-col justify-between bg-gradient-to-b from-[#FFFDF9] to-[#FFF7EE] border-3 border-[#FF8C42] shadow-[0_6px_0_#D96016] relative -translate-y-2">
+            <div className="washi-tape !-top-5 sm:!-top-6 shadow-[0_3px_0_#1E3A56] flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>RECOMENDADO POR FAMILIAS</span>
             </div>
 
-            <div>
-              <div className="text-xs font-black uppercase tracking-wider text-[#E06F26] mb-2">
-                Plan Familiar Completo
+            <div className="pt-2">
+              <div className="text-xs font-black uppercase tracking-wider text-[#FF8C42] mb-2 font-quicksand">
+                Completo
               </div>
               <h3 className="text-2xl font-black font-quicksand text-[#1E293B] mb-1">
-                Prodigio Familiar
+                Filósofo Sabio
               </h3>
-              <p className="text-xs text-[#64748B] mb-6">
-                Tutoría diaria ilimitada y preparación para exámenes.
+              <p className="text-xs text-[#64748B] mb-6 font-semibold">
+                La experiencia integral ilimitada con diagnóstico profundo de lagunas.
               </p>
 
-              <div className="flex items-baseline gap-1 mb-6">
+              <div className="mb-6">
                 <span className="text-4xl font-black font-quicksand text-[#E06F26]">
-                  {isAnnual ? '7.99€' : '9.99€'}
+                  {isAnnual ? '11,99€' : '15,99€'}
                 </span>
-                <span className="text-xs font-bold text-[#64748B]">/ mes</span>
+                <span className="text-xs font-bold text-[#64748B]"> / mes</span>
+                {isAnnual && (
+                  <p className="text-[11px] text-[#38B000] font-bold mt-1">Facturado anualmente (143,88€/año)</p>
+                )}
               </div>
 
               <ul className="space-y-3 text-xs sm:text-sm font-bold text-[#1E293B] mb-8">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3]" />
-                  <span><strong>Sesiones socráticas ilimitadas</strong> por voz</span>
+                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3] shrink-0" />
+                  <span><strong>Tutoría por Voz Ilimitada</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3]" />
-                  <span>Hasta <strong>3 perfiles de hijos</strong> incluidos</span>
+                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3] shrink-0" />
+                  <span><strong>Radar de Lagunas Completo</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3]" />
-                  <span>Simulador adaptativo de exámenes</span>
+                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3] shrink-0" />
+                  <span>Pizarra Reactiva con KaTeX</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3]" />
-                  <span>Radar semanal de lagunas conceptuales</span>
+                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3] shrink-0" />
+                  <span>Currículum Primaria + ESO</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3]" />
-                  <span>Sin anuncios y con garantía de 14 días</span>
+                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3] shrink-0" />
+                  <span>Panel Parental en Tiempo Real</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-[#FF8C42] stroke-[3] shrink-0" />
+                  <span>Garantía 100% de 14 días sin riesgo</span>
                 </li>
               </ul>
             </div>
 
-            <a
-              href="#waitlist"
+            <Link
+              to="/acceso-prioritario"
               className="crayon-mic-btn w-full py-3.5 text-xs font-black text-center"
             >
-              Reservar Acceso Familiar (14 Días Gratis)
-            </a>
+              Probar 14 Días Gratis
+            </Link>
           </div>
 
-          {/* Plan 3: Colegios y Docentes */}
-          <div className="crayon-card p-6 sm:p-8 flex flex-col justify-between bg-white">
+          {/* Plan 3: Familia Hogar */}
+          <div className="crayon-card p-6 sm:p-8 flex flex-col justify-between bg-white border-2 border-[#CBD5E1] shadow-[0_4px_0_#94A3B8]">
             <div>
-              <div className="text-xs font-black uppercase tracking-wider text-[#2B5B84] mb-2">
-                Institucional
+              <div className="text-xs font-black uppercase tracking-wider text-[#38B000] mb-2 font-quicksand">
+                Multiestudiante
               </div>
               <h3 className="text-2xl font-black font-quicksand text-[#1E293B] mb-1">
-                Colegios y Aulas
+                Familia Hogar
               </h3>
-              <p className="text-xs text-[#64748B] mb-6">
-                Para centros educativos y departamentos de matemáticas.
+              <p className="text-xs text-[#64748B] mb-6 font-semibold">
+                Hasta 4 hermanos con perfiles y niveles independientes en casa.
               </p>
 
-              <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-3xl font-black font-quicksand text-[#2B5B84]">2.50€</span>
-                <span className="text-xs font-bold text-[#64748B]">/ alumno / mes</span>
+              <div className="mb-6">
+                <span className="text-4xl font-black font-quicksand text-[#1E293B]">
+                  {isAnnual ? '18,99€' : '24,99€'}
+                </span>
+                <span className="text-xs font-bold text-[#64748B]"> / mes</span>
+                {isAnnual && (
+                  <p className="text-[11px] text-[#38B000] font-bold mt-1">Facturado anualmente (227,88€/año)</p>
+                )}
               </div>
 
               <ul className="space-y-3 text-xs sm:text-sm font-bold text-[#475569] mb-8">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#2B5B84]" />
-                  <span>Panel docente con métricas agregadas</span>
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span><strong>Hasta 4 Perfiles Independientes</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#2B5B84]" />
-                  <span>Detección de dudas comunes del aula</span>
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span>Voz ilimitada para todos los hijos</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#2B5B84]" />
-                  <span>Exportación de informes para padres</span>
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span>Radares de lagunas separados</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#2B5B84]" />
-                  <span>Cumplimiento FERPA y soporte técnico dedicado</span>
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span>Soporte prioritario por WhatsApp</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-[#38B000] shrink-0" />
+                  <span>Garantía de devolución de 14 días</span>
                 </li>
               </ul>
             </div>
 
-            <a
-              href="mailto:colegios@sokrakids.com"
+            <Link
+              to="/acceso-prioritario"
               className="crayon-btn-3d w-full py-3 text-xs font-black text-center"
             >
-              Contactar para Colegios
-            </a>
+              Elegir Plan Familiar
+            </Link>
           </div>
 
+        </div>
+
+        {/* Banner Institucional para Colegios y Aulas */}
+        <div className="max-w-4xl mx-auto mb-16 p-5 sm:p-6 rounded-3xl bg-[#EAF0F6] border-2 border-[#2B5B84]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 text-left">
+            <div className="w-12 h-12 rounded-2xl bg-[#2B5B84] text-white flex items-center justify-center shrink-0 shadow-[0_3px_0_#1E3A56]">
+              <School className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-sm font-black font-quicksand text-[#2B5B84] uppercase tracking-wide">
+                ¿Buscas licencias para colegios o aulas?
+              </h4>
+              <p className="text-xs text-[#475569] font-semibold">
+                Planes institucionales para centros educativos con Teacher Dashboard y piloto gratuito de 30 días.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              to="/sokrakids-aula"
+              className="crayon-btn-3d px-4 py-2 text-xs text-[#2B5B84]"
+            >
+              Ver Aula
+            </Link>
+            <Link
+              to="/contacto-colegios"
+              className="crayon-btn-primary px-4 py-2 text-xs flex items-center gap-1.5"
+            >
+              <span>Demo Colegios</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Banner de Lista de Espera con Confeti */}
