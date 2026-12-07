@@ -133,6 +133,9 @@ export const Footer: React.FC = () => {
         {/* Fila Inferior de Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-semibold text-[#64748B] gap-4">
           <p>© 2026 SokraKids Educational Technologies S.L. Todos los derechos reservados.</p>
+          <a href={`${import.meta.env.BASE_URL}presentacion/`} className="text-[#FF8C42] hover:text-white transition-colors font-bold">
+            Presentación del proyecto
+          </a>
           <div className="flex items-center gap-1.5 text-[#94A3B8]">
             <span>Diseñado con pasión pedagógica</span>
             <Heart className="w-3.5 h-3.5 text-[#FF8C42] fill-current" />

@@ -41,6 +41,9 @@ export const Navbar: React.FC = () => {
           <a href="#precios" className="font-bold text-[#1E293B] hover:text-[#2B5B84] text-[15px] transition-colors">
             Planes
           </a>
+          <a href={`${import.meta.env.BASE_URL}presentacion/`} className="font-bold text-[#1E293B] hover:text-[#2B5B84] text-[15px] transition-colors">
+            Presentación
+          </a>
         </nav>
 
         {/* Botones de Acción */}
@@ -112,6 +115,12 @@ export const Navbar: React.FC = () => {
             className="block px-3 py-2 font-bold text-[#1E293B] hover:text-[#2B5B84] rounded-lg"
           >
             Planes
+          </a>
+          <a 
+            href={`${import.meta.env.BASE_URL}presentacion/`}
+            className="block px-3 py-2 font-bold text-[#1E293B] hover:text-[#2B5B84] rounded-lg"
+          >
+            Presentación
           </a>
           <div className="pt-2 flex flex-col gap-2">
             <a 
