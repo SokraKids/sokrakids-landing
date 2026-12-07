@@ -201,7 +201,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               {doc.id === 'guia-padres' ? (
                 <>
                   <a
-                    href="/docs/guia-padres-sokrakids.pdf"
+                    href={`${import.meta.env.BASE_URL}docs/guia-padres-sokrakids.pdf`}
                     download="Guia-Familias-SokraKids.pdf"
                     className="crayon-btn-3d px-3.5 py-1.5 text-xs sm:text-sm text-white bg-[#FF8C42] hover:bg-[#FFA05E] border-2 border-[#2B5B84] shadow-[0_2px_0_#D96016] flex items-center gap-1.5"
                   >
@@ -280,7 +280,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                   </div>
                 </div>
                 <a
-                  href="/docs/guia-padres-sokrakids.pdf"
+                  href={`${import.meta.env.BASE_URL}docs/guia-padres-sokrakids.pdf`}
                   download="Guia-Familias-SokraKids.pdf"
                   className="crayon-btn-3d px-4 py-2 text-xs sm:text-sm text-white bg-[#FF8C42] hover:bg-[#FFA05E] border-2 border-[#2B5B84] shadow-[0_2px_0_#D96016] flex items-center gap-2 whitespace-nowrap"
                 >
